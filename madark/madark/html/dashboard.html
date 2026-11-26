@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madar Tech | لوحة الإدارة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="../images/logo.png" alt="شعار مدار تك" class="brand-image">
+                <div class="brand-copy">
+                    <strong>مدار تك</strong>
+                    <span>إدارة المساحة والتدريب</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section-title">الرئيسية</div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-target="dashboard-panel"><i class="fas fa-chart-pie"></i><span>لوحة التحكم</span></button>
+                <button class="nav-item" data-target="bookings-panel"><i class="fas fa-calendar-check"></i><span>الحجوزات</span><em id="bookingBadge">0</em></button>
+                <button class="nav-item" data-target="customers-panel"><i class="fas fa-user"></i><span>العملاء</span></button>
+                <button class="nav-item" data-target="students-panel"><i class="fas fa-graduation-cap"></i><span>الطلاب</span></button>
+                <button class="nav-item" data-target="projects-panel"><i class="fas fa-folder-open"></i><span>المشاريع</span></button>
+                <button class="nav-item" data-target="messages-panel"><i class="fas fa-message"></i><span>الرسائل</span></button>
+                <button class="nav-item" data-target="reports-panel"><i class="fas fa-wallet"></i><span>التقارير</span></button>
+                <button class="nav-item" data-target="settings-panel"><i class="fas fa-gear"></i><span>الإعدادات</span></button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="launch-link"><i class="fas fa-arrow-up-right-from-square"></i> فتح الموقع</a>
+                <a href="logout.html" class="launch-link logout-link"><i class="fas fa-right-from-bracket"></i> تسجيل الخروج</a>
+            </div>
+        </aside>
+
+        <main class="main-panel">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="search-box">
+                        <i class="fas fa-magnifying-glass"></i>
+                        <input id="dashboardSearch" type="search" placeholder="ابحث في الحجوزات..." aria-label="ابحث في الحجوزات">
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button class="pill-btn muted action-btn" data-target="customers-panel">إضافة جديد</button>
+                    <button class="pill-btn primary action-btn" data-target="bookings-panel">حجز الآن</button>
+                </div>
+            </header>
+            <p id="dashboardNotice" class="dashboard-notice" role="status" aria-live="polite"></p>
+
+            <div class="dashboard-content">
+                <section id="dashboard-panel" class="view-panel active">
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-head"><span>إجمالي الحجوزات</span><i class="fas fa-calendar-check"></i></div>
+                            <div class="stat-number" id="totalBookings">0</div>
+                            <div class="stat-note">جميع الطلبات المحفوظة</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-head"><span>الطلبات</span><i class="fas fa-list-check"></i></div>
+                            <div class="stat-number" id="totalRequests">0</div>
+                            <div class="stat-note">طلبات محفوظة في قاعدة بيانات MySQL</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-head"><span>حجوزات اليوم</span><i class="fas fa-calendar-day"></i></div>
+                            <div class="stat-number" id="bookingsToday">0</div>
+                            <div class="stat-note">حسب تاريخ هذا المتصفح</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-head"><span>عملاء مسجلون</span><i class="fas fa-users"></i></div>
+                            <div class="stat-number" id="totalCustomers">0</div>
+                            <div class="stat-note">من أرقام الحجوزات</div>
+                        </div>
+                    </div>
+
+                    <div class="wide-grid">
+                        <section class="panel large-panel">
+                            <div class="panel-header">
+                                <h3>ملخص الطلبات</h3>
+                                <span>من قاعدة بيانات MySQL</span>
+                            </div>
+                            <div class="mini-metrics">
+                                <div>
+                                    <span>كل الحجوزات</span>
+                                    <strong id="summaryBookings">0</strong>
+                                </div>
+                                <div>
+                                    <span>حجوزات اليوم</span>
+                                    <strong id="summaryToday">0</strong>
+                                </div>
+                                <div>
+                                    <span>العملاء</span>
+                                    <strong id="summaryCustomers">0</strong>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="panel right-panel">
+                            <div class="panel-header">
+                                <h3>إدارة مدار تك</h3>
+                            </div>
+                            <ul class="check-list">
+                                <li>متابعة الحجوزات والاستفسارات</li>
+                                <li>تصدير الطلبات بصيغة CSV</li>
+                                <li>إعدادات الموقع محفوظة في MySQL</li>
+                                <li>تواصل مباشر عبر واتساب</li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <div class="lower-grid">
+                        <section class="panel table-panel">
+                            <div class="panel-header inline-header">
+                                <h3>قائمة الطلبات</h3>
+                                <button class="small-btn" data-target="bookings-panel">عرض الكل</button>
+                            </div>
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>الاسم</th>
+                                        <th>الخدمة</th>
+                                        <th>التاريخ</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentBookings">
+                                    <tr>
+                                        <td colspan="4">جاري تحميل الحجوزات...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <section class="panel info-panel">
+                            <div class="panel-header">
+                                <h3>مؤشرات سريعة</h3>
+                            </div>
+                            <div class="quick-stats">
+                                <div>
+                                    <label>العملاء المسجلون</label>
+                                    <strong id="summaryCustomersCard">0</strong>
+                                </div>
+                                <div>
+                                    <label>حجوزات اليوم</label>
+                                    <strong id="summaryTodayCard">0</strong>
+                                </div>
+                                <div>
+                                    <label>إجمالي الطلبات</label>
+                                    <strong id="summaryBookingsCard">0</strong>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <section id="bookings-panel" class="view-panel">
+                    <div class="section-header-card">
+                        <div>
+                            <span>الحجوزات</span>
+                            <h3>جميع الطلبات الواردة</h3>
+                        </div>
+                        <button class="pill-btn primary" type="button" data-action="booking">إضافة حجز</button>
+                    </div>
+
+                    <div class="booking-grid">
+                        <div class="panel small-card">
+                            <h4>الحجوزات اليوم</h4>
+                            <strong id="todayBookingsCount">0</strong>
+                        </div>
+                        <div class="panel small-card">
+                            <h4>قيد التنفيذ</h4>
+                            <strong id="pendingBookingsCount">0</strong>
+                        </div>
+                        <div class="panel small-card">
+                            <h4>مكتملة</h4>
+                            <strong id="completedBookingsCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header inline-header">
+                            <h3>جدول الحجوزات</h3>
+                            <button class="small-btn" type="button" data-action="export">تصدير CSV</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>اسم العميل</th>
+                                    <th>الخدمة</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>التاريخ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allBookings">
+                                <tr><td colspan="4">جاري تحميل الحجوزات...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="customers-panel" class="view-panel">
+                    <div class="section-header-card">
+                        <div>
+                            <span>العملاء</span>
+                            <h3>إدارة العملاء</h3>
+                        </div>
+                        <button class="pill-btn muted" type="button" data-action="customer">إضافة عميل</button>
+                    </div>
+
+                    <div class="customer-cards">
+                        <div class="panel customer-card">
+                            <div class="avatar green">A</div>
+                            <h4>أحمد علي</h4>
+                            <p>مساحة عمل</p>
+                        </div>
+                        <div class="panel customer-card">
+                            <div class="avatar blue">S</div>
+                            <h4>سارة محمد</h4>
+                            <p>UI/UX</p>
+                        </div>
+                        <div class="panel customer-card">
+                            <div class="avatar gold">M</div>
+                            <h4>محمود خالد</h4>
+                            <p>برمجة</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="students-panel" class="view-panel">
+                    <div class="section-header-card">
+                        <div>
+                            <span>الطلاب</span>
+                            <h3>قائمة الطلاب</h3>
+                        </div>
+                        <button class="pill-btn muted" type="button" data-action="student">إضافة طالب</button>
+                    </div>
+
+                    <div class="customer-cards">
+                        <div class="panel customer-card">
+                            <div class="avatar green">N</div>
+                            <h4>Nour Hajazi</h4>
+                            <p>Front-End</p>
+                        </div>
+                        <div class="panel customer-card">
+                            <div class="avatar blue">T</div>
+                            <h4>Tasneem Ishtawi</h4>
+                            <p>UI/UX</p>
+                        </div>
+                        <div class="panel customer-card">
+                            <div class="avatar gold">D</div>
+                            <h4>Dina Arafat</h4>
+                            <p>Graphic</p>
+                        </div>
+                        <div class="panel customer-card">
+                            <div class="avatar green">R</div>
+                            <h4>Rima Hamdan</h4>
+                            <p>Marketing</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="projects-panel" class="view-panel">
+                    <div class="section-header-card">
+                        <div>
+                            <span>المشاريع</span>
+                            <h3>مشاريع الفريق</h3>
+                        </div>
+                        <button class="pill-btn primary" type="button" data-action="project">مشروع جديد</button>
+                    </div>
+
+                    <div class="student-list">
+                        <div class="panel project-item">
+                            <div>
+                                <strong>موقع Madar Tech</strong>
+                                <p>تطوير واجهة لوحة الإدارة</p>
+                            </div>
+                            <span class="status ok">جاهز</span>
+                        </div>
+                        <div class="panel project-item">
+                            <div>
+                                <strong>منصة التدريب</strong>
+                                <p>إدارة الطلبات والدورات</p>
+                            </div>
+                            <span class="status wait">قيد التطوير</span>
+                        </div>
+                        <div class="panel project-item">
+                            <div>
+                                <strong>تطبيق خدمة العملاء</strong>
+                                <p>إدارة الرسائل والاستفسارات</p>
+                            </div>
+                            <span class="status ok">مكتمل</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="messages-panel" class="view-panel">
+                    <div class="section-header-card">
+                        <div>
+                            <span>الرسائل</span>
+                            <h3>الرسائل الأخيرة</h3>
+                        </div>
+                    </div>
+
+                    <div class="message-list">
+                        <div class="panel message-item">
+                            <div>
+                                <strong>أحمد علي</strong>
+                                <p>يرغب في حجز دورة UI/UX</p>
+                            </div>
+                            <span class="status ok">جديد</span>
+                        </div>
+                        <div class="panel message-item">
+                            <div>
+                                <strong>Nour Hajazi</strong>
+                                <p>طلب تحديث في الصفحة الرئيسية</p>
+                            </div>
+                            <span class="status wait">معلق</span>
+                        </div>
+                        <div class="panel message-item">
+                            <div>
+                                <strong>Rima Hamdan</strong>
+                                <p>استفسار حول خطة التدريب</p>
+                            </div>
+                            <span class="status ok">تم الرد</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="reports-panel" class="view-panel">
+                    <div class="section-header-card">
+                        <div>
+                            <span>التقارير</span>
+                            <h3>ملخص الأداء</h3>
+                        </div>
+                    </div>
+
+                    <div class="report-boxes">
+                        <div class="panel report-box">
+                            <label>معدل التحويل</label>
+                            <strong>68%</strong>
+                            <div class="mini-progress"><span style="width:68%"></span></div>
+                        </div>
+                        <div class="panel report-box">
+                            <label>إيرادات هذا الشهر</label>
+                            <strong>4,800 ريال</strong>
+                            <div class="mini-progress"><span style="width:82%"></span></div>
+                        </div>
+                        <div class="panel report-box">
+                            <label>نسبة رضا العملاء</label>
+                            <strong>94%</strong>
+                            <div class="mini-progress"><span style="width:94%"></span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="settings-panel" class="view-panel">
+                    <div class="section-header-card">
+                        <div>
+                            <span>الإعدادات</span>
+                            <h3>إعدادات الموقع</h3>
+                        </div>
+                        <button class="pill-btn primary" id="saveSettings" type="button">حفظ</button>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="panel">
+                            <div class="form-field">
+                                <label>اسم الموقع</label>
+                                <input id="settingSiteName" type="text" value="Madar Tech">
+                            </div>
+                            <div class="form-field">
+                                <label>البريد الإلكتروني</label>
+                                <input id="settingEmail" type="email" value="info@madartech.ps">
+                            </div>
+                            <div class="form-field">
+                                <label>رقم الواتساب</label>
+                                <input id="settingWhatsapp" type="tel" value="970590000000">
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="switch-row">
+                                <span>عرض الأقسام الرئيسية</span>
+                                <label class="switch"><input type="checkbox" checked data-setting="showSections"><span class="slider"></span></label>
+                            </div>
+                            <div class="switch-row">
+                                <span>تفعيل الحجز السريع</span>
+                                <label class="switch"><input type="checkbox" checked data-setting="quickBooking"><span class="slider"></span></label>
+                            </div>
+                            <div class="switch-row">
+                                <span>إشعارات رسائل واتساب</span>
+                                <label class="switch"><input type="checkbox" checked data-setting="whatsappNotifications"><span class="slider"></span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="dashboard-modal" id="actionModal" aria-hidden="true">
+        <div class="dashboard-modal-card" role="dialog" aria-modal="true" aria-labelledby="actionModalTitle">
+            <button type="button" class="modal-close" id="closeActionModal" aria-label="إغلاق">&times;</button>
+            <h2 id="actionModalTitle">إضافة عنصر</h2>
+            <form id="dashboardActionForm">
+                <div class="form-field">
+                    <label id="actionNameLabel" for="actionName">الاسم</label>
+                    <input id="actionName" required>
+                </div>
+                <div class="form-field">
+                    <label id="actionPhoneLabel" for="actionPhone">رقم الهاتف</label>
+                    <input id="actionPhone" type="tel">
+                </div>
+                <div class="form-field">
+                    <label id="actionDetailLabel" for="actionDetail">التفاصيل</label>
+                    <input id="actionDetail">
+                </div>
+                <div class="modal-actions">
+                    <button class="pill-btn muted" type="button" id="cancelAction">إلغاء</button>
+                    <button class="pill-btn primary" type="submit">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="../js/database.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

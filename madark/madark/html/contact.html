@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b2138">
+    <title>تواصل معنا | مدار تك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+    <header class="mini-header">
+        <div class="mini-header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><img src="../images/logo.png" alt="شعار مدار تك"></span>
+                <span class="logo-text">MADAR <span>TECH</span></span>
+            </a>
+            <nav aria-label="روابط الموقع">
+                <a href="index.html">الرئيسية</a>
+                <a href="login.html">تسجيل الدخول</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page-main">
+        <section id="contact">
+            <div class="section-header">
+                <span class="section-subtitle">نحن هنا لمساعدتك</span>
+                <h1 class="section-title">تواصل مع مدار تك</h1>
+                <p class="section-desc">اترك بياناتك واستفسارك، وسنساعدك في اختيار الخدمة أو البرنامج المناسب.</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <i class="fas fa-location-dot"></i>
+                        <div><h4>العنوان</h4><p>فلسطين - قطاع غزة - المركز الرئيسي</p></div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <div><h4>الهاتف / الواتساب</h4><p>+970 59 000 0000</p></div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <div><h4>البريد الإلكتروني</h4><p>info@madartech.ps</p></div>
+                    </div>
+                    <a class="btn btn-outline full-width" href="index.html">العودة إلى الصفحة الرئيسية</a>
+                </div>
+                <div class="contact-form">
+                    <form id="mainContactForm" onsubmit="sendToWhatsApp(event)">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" class="form-control" required autocomplete="name" placeholder="أدخل اسمك">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف / الواتساب</label>
+                            <input type="tel" id="phone" class="form-control" required autocomplete="tel" placeholder="059XXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">الخدمة المطلوبة</label>
+                            <select id="service" class="form-control">
+                                <option value="حجز مساحة عمل">حجز مساحة عمل</option>
+                                <option value="التسجيل في دورة تدريبية">التسجيل في دورة تدريبية</option>
+                                <option value="حجز قاعة اجتماعات">حجز قاعة اجتماعات</option>
+                                <option value="استفسار عام">استفسار عام</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" class="form-control" rows="4" placeholder="اكتب تفاصيل استفسارك هنا..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">إرسال عبر الواتساب <i class="fab fa-whatsapp"></i></button>
+                        <p id="contactMessage" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="../js/database.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>
